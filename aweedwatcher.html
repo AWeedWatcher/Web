@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- GitHub Pages Ready Entry File: index.html | Brand: AWeedWatcher -->
+    <title>AWeedWatcher - ดูอนิเมะซับไทย พากย์ไทย ฟรี Full HD 1080p</title>
+    <meta name="description" content="AWeedWatcher เว็บดูอนิเมะออนไลน์โทนสีม่วงเข้ม รวบรวมอนิเมะซับไทย พากย์ไทย และเดอะมูฟวี่คุณภาพระดับ Full HD 1080p อัปเดตตอนใหม่ทุกวัน">
+    <meta name="theme-color" content="#090514">
+
+    <!-- Open Graph / Social Share Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AWeedWatcher - ดูอนิเมะซับไทย พากย์ไทย ฟรี Full HD 1080p">
+    <meta property="og:description" content="สตรีมมิ่งอนิเมะโทนสีม่วงเข้ม Cyber Violet Neon ดูฟรีไม่มีสะดุด รองรับทั้งซับไทยและพากย์ไทย">
+
+    <!-- Inline SVG Favicon (Zero external dependency for GitHub Pages) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%238b5cf6'/%3E%3Cpath d='M12 3C8.5 7.5 6.5 11.2 12 16.5C17.5 11.2 15.5 7.5 12 3Z' fill='white' fill-opacity='0.3' stroke='white' stroke-width='1.6'/%3E%3Cpath d='M10.5 9L14.5 11.2L10.5 13.4V9Z' fill='white'/%3E%3C/svg%3E">
+    
+    <!-- Google Fonts: Prompt & Anuphan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Anuphan', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        void: {
+                            950: '#090514',
+                            900: '#110926',
+                            800: '#1a0f38',
+                            700: '#271752',
+                        },
+                        neon: {
+                            purple: '#8b5cf6',
+                            violet: '#a855f7',
+                            fuchsia: '#d946ef',
+                            pink: '#ec4899',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(168, 85, 247, 0.45)',
+                        'neon-strong': '0 0 32px rgba(217, 70, 239, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Anuphan', sans-serif;
+            background-color: #090514;
+            color: #f3e8ff;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        .glass-purple {
+            background: rgba(17, 9, 38, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .cyber-grid-bg {
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 80% 30%, rgba(217, 70, 239, 0.16) 0%, transparent 45%),
+                linear-gradient(to bottom, rgba(9, 5, 20, 0.2), #090514);
+        }
+        /* Animated Wave Equalizer for Mock Video Player */
+        @keyframes pulseWave {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+        .wave-bar {
+            animation: pulseWave 1.1s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+        
+        .paused-anim .wave-bar {
+            animation-play-state: paused;
+        }
+
+        /* Custom Purple Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #090514; }
+        ::-webkit-scrollbar-thumb { background: #3b1e78; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+    </style>
+</head>
+<body class="bg-void-950 text-purple-50 antialiased selection:bg-neon-fuchsia selection:text-white">
+
+    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+    <div class="bg-gradient-to-r from-void-900 via-purple-900/80 to-void-900 border-b border-purple-500/25 text-xs sm:text-sm py-2 px-4 text-center">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-neon-fuchsia/20 text-fuchsia-300 border border-fuchsia-500/40">
+                <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400 animate-ping"></span> LIVE UPDATE
+            </span>
+            <span class="text-purple-100/90">อัปเดตตอนใหม่ทุกวัน ดูฟรีไม่มีสะดุด รองรับความคมชัดสูงสุด Full HD 1080p • ซับไทย & พากย์ไทย</span>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 glass-purple border-b border-purple-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#top" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group shrink-0">
+                    <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-neon-violet via-neon-purple to-neon-fuchsia flex items-center justify-center text-white shadow-neon group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 3C8.5 7.5 6.5 11.2 12 16.5C17.5 11.2 15.5 7.5 12 3Z" fill="white" fill-opacity="0.25" stroke="white" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M4.5 14C7.5 11.5 10 12.2 12 16.5C14 12.2 16.5 11.5 19.5 14C17 17.5 14.5 18.2 12 16.5C9.5 18.2 7 17.5 4.5 14Z" fill="white" fill-opacity="0.2" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M10.8 9.2L14.2 11.2L10.8 13.2V9.2Z" fill="white"/>
+                            <path d="M12 16.5V20.5" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-fuchsia-400 border-2 border-void-950"></span>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl md:text-2xl tracking-tight text-white block leading-none">
+                            A<span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400">Weed</span>Watcher
+                        </span>
+                        <span class="text-[10px] text-purple-300/75 tracking-widest uppercase">Purple Anime • Sub & Dub</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-purple-200/85">
+                    <button onclick="setQuickNavFilter('all')" class="nav-link-btn text-white font-semibold hover:text-fuchsia-400 transition-colors">หน้าแรก</button>
+                    <button onclick="setQuickNavFilter('sub')" class="nav-link-btn hover:text-fuchsia-400 transition-colors">อนิเมะซับไทย</button>
+                    <button onclick="setQuickNavFilter('dub')" class="nav-link-btn hover:text-fuchsia-400 transition-colors">อนิเมะพากย์ไทย</button>
+                    <button onclick="setQuickNavFilter('movie')" class="nav-link-btn hover:text-fuchsia-400 transition-colors">เดอะมูฟวี่</button>
+                    <a href="#schedule-section" class="hover:text-fuchsia-400 transition-colors">ตารางออกอากาศ</a>
+                    <button onclick="setQuickNavFilter('top')" class="nav-link-btn hover:text-fuchsia-400 transition-colors flex items-center gap-1">
+                        <i data-lucide="flame" class="w-4 h-4 text-fuchsia-400"></i> จัดอันดับยอดฮิต
+                    </button>
+                </nav>
+
+                <!-- Search & Bookmark Actions -->
+                <div class="flex items-center gap-2.5 sm:gap-3 flex-1 sm:flex-initial justify-end">
+                    <!-- Real-time Search Input -->
+                    <div class="relative w-full max-w-[200px] sm:max-w-[240px] md:max-w-[270px]">
+                        <i data-lucide="search" class="w-4 h-4 text-purple-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="anime-search-input" 
+                            oninput="renderAnimeGrid()" 
+                            placeholder="ค้นหาชื่ออนิเมะ..." 
+                            class="w-full pl-10 pr-4 py-2 rounded-xl bg-void-800/90 border border-purple-500/30 focus:border-neon-fuchsia focus:ring-2 focus:ring-fuchsia-500/25 outline-none text-xs sm:text-sm text-white placeholder-purple-300/50 transition-all"
+                        >
+                    </div>
+
+                    <!-- Bookmark Drawer Button -->
+                    <button onclick="openBookmarkDrawer()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-void-800 hover:bg-void-700 border border-purple-500/35 text-purple-100 text-xs sm:text-sm font-semibold transition-all shrink-0">
+                        <i data-lucide="bookmark" class="w-4 h-4 text-fuchsia-400 fill-fuchsia-400/20"></i>
+                        <span class="hidden md:inline">รายการโปรด</span>
+                        <span id="bookmark-count-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-gradient-to-r from-neon-purple to-neon-fuchsia text-white text-[11px] font-bold flex items-center justify-center">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Admin Back-Office Button -->
+                    <button onclick="openAdminModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-neon-purple/20 to-neon-fuchsia/20 hover:from-neon-purple hover:to-neon-fuchsia border border-fuchsia-500/45 text-fuchsia-200 hover:text-white text-xs sm:text-sm font-bold shadow-neon transition-all shrink-0">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">แอดมิน</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileNav()" class="xl:hidden p-2 rounded-xl bg-void-800 border border-purple-500/30 text-purple-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cloud Firestore Status Strip -->
+            <div class="pb-2.5 flex items-center justify-between text-[11px] text-purple-300/80 border-t border-purple-500/15 pt-2">
+                <div class="flex items-center gap-2">
+                    <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="db-status-text" class="font-medium">กำลังเชื่อมต่อ Cloud Firestore: anima-6e795...</span>
+                </div>
+                <div class="hidden sm:flex items-center gap-2 font-mono text-purple-400/75">
+                    <span>Project: anima-6e795</span>
+                    <span class="px-2 py-0.5 rounded bg-void-800 border border-purple-500/30 text-fuchsia-300 text-[10px]">App ID: 6e9fb7...ff84</span>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Nav -->
+            <div id="mobile-nav-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-purple-500/20 flex flex-wrap gap-2">
+                <button onclick="setQuickNavFilter('all'); toggleMobileNav()" class="px-3 py-1.5 rounded-lg bg-void-800 text-xs font-medium text-white">หน้าแรก</button>
+                <button onclick="setQuickNavFilter('sub'); toggleMobileNav()" class="px-3 py-1.5 rounded-lg bg-void-800 text-xs font-medium text-purple-200">อนิเมะซับไทย</button>
+                <button onclick="setQuickNavFilter('dub'); toggleMobileNav()" class="px-3 py-1.5 rounded-lg bg-void-800 text-xs font-medium text-purple-200">อนิเมะพากย์ไทย</button>
+                <button onclick="setQuickNavFilter('movie'); toggleMobileNav()" class="px-3 py-1.5 rounded-lg bg-void-800 text-xs font-medium text-purple-200">เดอะมูฟวี่</button>
+                <a href="#schedule-section" onclick="toggleMobileNav()" class="px-3 py-1.5 rounded-lg bg-void-800 text-xs font-medium text-purple-200">ตารางออกอากาศ</a>
+                <button onclick="setQuickNavFilter('top'); toggleMobileNav()" class="px-3 py-1.5 rounded-lg bg-void-800 text-xs font-medium text-fuchsia-300">🔥 จัดอันดับยอดฮิต</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SPOTLIGHT SLIDER ==================== -->
+    <section class="relative cyber-grid-bg border-b border-purple-500/20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+            <div id="hero-slider-container" class="relative rounded-3xl bg-void-900/90 border border-purple-500/30 p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden">
+                <!-- Ambient Glow Orbs -->
+                <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-neon-fuchsia/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-neon-purple/25 blur-3xl pointer-events-none"></div>
+
+                <div id="hero-slide-content" class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Populated dynamically by JS -->
+                </div>
+
+                <!-- Slider Controls (Arrows & Dots) -->
+                <div class="relative z-10 flex items-center justify-between mt-8 pt-6 border-t border-purple-500/20">
+                    <div id="hero-dots" class="flex items-center gap-2">
+                        <!-- Dots populated by JS -->
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeHeroSlide(-1)" aria-label="สไลด์ก่อนหน้า" class="w-10 h-10 rounded-xl bg-void-800 hover:bg-neon-purple text-white border border-purple-500/30 flex items-center justify-center transition-all">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="changeHeroSlide(1)" aria-label="สไลด์ถัดไป" class="w-10 h-10 rounded-xl bg-void-800 hover:bg-neon-purple text-white border border-purple-500/30 flex items-center justify-center transition-all">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CATALOG: CATEGORY & FILTER BAR ==================== -->
+    <main id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        
+        <!-- Section Header + Sort Dropdown -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-6 rounded-full bg-gradient-to-b from-neon-purple to-neon-fuchsia"></span>
+                    <h2 id="catalog-heading" class="font-heading text-2xl sm:text-3xl font-bold text-white">
+                        อนิเมะอัปเดตล่าสุด
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-purple-300/75 mt-1">คลิกที่เรื่องที่ต้องการเพื่อเปิดหน้าต่างรับชมความคมชัดระดับ Full HD</p>
+            </div>
+
+            <!-- Sort Selector -->
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-purple-300 font-medium whitespace-nowrap">เรียงตาม:</span>
+                <select id="anime-sort-select" onchange="renderAnimeGrid()" class="px-4 py-2.5 rounded-xl bg-void-900 border border-purple-500/35 text-xs sm:text-sm font-semibold text-white outline-none focus:border-neon-fuchsia cursor-pointer">
+                    <option value="latest">🕒 อัปเดตล่าสุด</option>
+                    <option value="popular">🔥 ยอดนิยมสูงสุด</option>
+                    <option value="rating">⭐ คะแนนสูงสุด</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Genre Filter Pills -->
+        <div class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8" id="genre-filter-bar">
+            <button onclick="setGenreFilter('all')" data-genre="all" class="genre-pill active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-gradient-to-r from-neon-purple to-neon-fuchsia text-white shadow-neon transition-all">
+                ทั้งหมด (All)
+            </button>
+            <button onclick="setGenreFilter('Action')" data-genre="Action" class="genre-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-void-900 text-purple-200 hover:bg-void-800 border border-purple-500/25 transition-all">
+                ⚔️ แอคชั่น (Action)
+            </button>
+            <button onclick="setGenreFilter('Isekai')" data-genre="Isekai" class="genre-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-void-900 text-purple-200 hover:bg-void-800 border border-purple-500/25 transition-all">
+                🌀 ต่างโลก (Isekai)
+            </button>
+            <button onclick="setGenreFilter('Fantasy')" data-genre="Fantasy" class="genre-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-void-900 text-purple-200 hover:bg-void-800 border border-purple-500/25 transition-all">
+                ✨ แฟนตาซี (Fantasy)
+            </button>
+            <button onclick="setGenreFilter('Romance')" data-genre="Romance" class="genre-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-void-900 text-purple-200 hover:bg-void-800 border border-purple-500/25 transition-all">
+                💖 โรแมนติก (Romance)
+            </button>
+            <button onclick="setGenreFilter('Thriller')" data-genre="Thriller" class="genre-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-void-900 text-purple-200 hover:bg-void-800 border border-purple-500/25 transition-all">
+                🔮 ระทึกขวัญ (Thriller)
+            </button>
+        </div>
+
+        <!-- Anime Grid (12+ Cards) -->
+        <div id="anime-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 gap-4 sm:gap-6">
+            <!-- Populated dynamically by JS -->
+        </div>
+    </main>
+
+    <!-- ==================== WEEKLY BROADCAST SCHEDULE SECTION ==================== -->
+    <section id="schedule-section" class="bg-void-900/60 border-y border-purple-500/20 py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-fuchsia-400 font-bold text-xs uppercase tracking-widest">Simulcast Schedule</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-white mt-1">
+                        📅 ตารางออกอากาศอนิเมะประจำสัปดาห์
+                    </h2>
+                    <p class="text-xs sm:text-sm text-purple-300/75 mt-1">อัปเดตซับไทยรวดเร็วทันใจภายใน 1 ชั่วโมงหลังญี่ปุ่นฉาย</p>
+                </div>
+            </div>
+
+            <!-- Day Tabs (Monday - Sunday) -->
+            <div class="grid grid-cols-7 gap-1.5 sm:gap-3 mb-8" id="schedule-day-tabs">
+                <button onclick="selectScheduleDay('Mon')" data-day="Mon" class="day-tab active py-3 px-2 rounded-2xl text-center font-heading font-bold text-xs sm:text-sm bg-gradient-to-r from-neon-purple to-neon-fuchsia text-white shadow-neon transition-all">
+                    จันทร์
+                </button>
+                <button onclick="selectScheduleDay('Tue')" data-day="Tue" class="day-tab py-3 px-2 rounded-2xl text-center font-heading font-semibold text-xs sm:text-sm bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/20 transition-all">
+                    อังคาร
+                </button>
+                <button onclick="selectScheduleDay('Wed')" data-day="Wed" class="day-tab py-3 px-2 rounded-2xl text-center font-heading font-semibold text-xs sm:text-sm bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/20 transition-all">
+                    พุธ
+                </button>
+                <button onclick="selectScheduleDay('Thu')" data-day="Thu" class="day-tab py-3 px-2 rounded-2xl text-center font-heading font-semibold text-xs sm:text-sm bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/20 transition-all">
+                    พฤหัสฯ
+                </button>
+                <button onclick="selectScheduleDay('Fri')" data-day="Fri" class="day-tab py-3 px-2 rounded-2xl text-center font-heading font-semibold text-xs sm:text-sm bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/20 transition-all">
+                    ศุกร์
+                </button>
+                <button onclick="selectScheduleDay('Sat')" data-day="Sat" class="day-tab py-3 px-2 rounded-2xl text-center font-heading font-semibold text-xs sm:text-sm bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/20 transition-all">
+                    เสาร์
+                </button>
+                <button onclick="selectScheduleDay('Sun')" data-day="Sun" class="day-tab py-3 px-2 rounded-2xl text-center font-heading font-semibold text-xs sm:text-sm bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/20 transition-all">
+                    อาทิตย์
+                </button>
+            </div>
+
+            <!-- Schedule List Container -->
+            <div id="schedule-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-void-950 border-t border-purple-500/20 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-purple-500/20">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neon-purple to-neon-fuchsia flex items-center justify-center text-white shadow-neon">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 3C8.5 7.5 6.5 11.2 12 16.5C17.5 11.2 15.5 7.5 12 3Z" fill="white" fill-opacity="0.25" stroke="white" stroke-width="1.6" stroke-linejoin="round"/>
+                                <path d="M4.5 14C7.5 11.5 10 12.2 12 16.5C14 12.2 16.5 11.5 19.5 14C17 17.5 14.5 18.2 12 16.5C9.5 18.2 7 17.5 4.5 14Z" fill="white" fill-opacity="0.2" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+                                <path d="M10.8 9.2L14.2 11.2L10.8 13.2V9.2Z" fill="white"/>
+                                <path d="M12 16.5V20.5" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl text-white">A<span class="text-fuchsia-400">Weed</span>Watcher</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-purple-300/75 leading-relaxed">
+                        เว็บดูอนิเมะออนไลน์โทนสีม่วงเข้ม รวบรวมอนิเมะซับไทย พากย์ไทย และเดอะมูฟวี่คุณภาพระดับ Full HD 1080p อัปเดตตอนใหม่ทุกวัน ดูฟรีไม่มีสะดุด
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm mb-4">หมวดหมู่ยอดนิยม</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setGenreFilter('Action')" class="px-3 py-1.5 rounded-lg bg-void-900 hover:bg-neon-purple text-xs text-purple-200 hover:text-white border border-purple-500/25 transition-colors">แอคชั่นมันส์ๆ</button>
+                        <button onclick="setGenreFilter('Isekai')" class="px-3 py-1.5 rounded-lg bg-void-900 hover:bg-neon-purple text-xs text-purple-200 hover:text-white border border-purple-500/25 transition-colors">เกิดใหม่ต่างโลก</button>
+                        <button onclick="setGenreFilter('Fantasy')" class="px-3 py-1.5 rounded-lg bg-void-900 hover:bg-neon-purple text-xs text-purple-200 hover:text-white border border-purple-500/25 transition-colors">แฟนตาซีเวทมนตร์</button>
+                        <button onclick="setGenreFilter('Romance')" class="px-3 py-1.5 rounded-lg bg-void-900 hover:bg-neon-purple text-xs text-purple-200 hover:text-white border border-purple-500/25 transition-colors">โรแมนติกคอมเมดี้</button>
+                        <button onclick="setGenreFilter('Thriller')" class="px-3 py-1.5 rounded-lg bg-void-900 hover:bg-neon-purple text-xs text-purple-200 hover:text-white border border-purple-500/25 transition-colors">สืบสวนระทึกขวัญ</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col justify-between items-start md:items-end">
+                    <div class="md:text-right">
+                        <h4 class="font-heading font-bold text-white text-sm mb-2">ประสิทธิภาพการสตรีมมิ่ง</h4>
+                        <p class="text-xs text-purple-300/75">รองรับการรับชมบนมือถือ แท็บเล็ต และคอมพิวเตอร์</p>
+                    </div>
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-void-800 hover:bg-neon-purple text-white text-xs font-bold border border-purple-500/35 shadow-neon transition-all">
+                        <i data-lucide="arrow-up" class="w-4 h-4"></i> เลื่อนกลับขึ้นด้านบน
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 text-xs text-purple-400/60 flex flex-col sm:flex-row justify-between items-center gap-3 text-center">
+                <p>© 2026 AWeedWatcher • Cyber Violet Streaming Experience</p>
+                <p>ออกแบบเพื่อความบันเทิงและแฟนอนิเมะทุกคน</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== INTERACTIVE VIDEO PLAYER MODAL ================= -->
+    <!-- ===================================================================== -->
+    <div id="video-player-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-void-950/95 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            
+            <!-- Modal Top Header -->
+            <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-purple-500/25">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="px-2.5 py-1 rounded-lg bg-neon-fuchsia text-white text-xs font-bold shrink-0">NOW PLAYING</span>
+                    <h2 id="player-modal-title" class="font-heading font-bold text-base sm:text-xl text-white truncate">
+                        ชื่ออนิเมะ - ตอนที่ 1
+                    </h2>
+                </div>
+                <button onclick="closeVideoPlayer()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-void-800 hover:bg-rose-600 text-purple-100 hover:text-white text-xs sm:text-sm font-bold border border-purple-500/30 transition-all shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <span>ปิดหน้าต่าง</span>
+                </button>
+            </div>
+
+            <!-- Simulated High-Tech Purple Video Screen -->
+            <div id="mock-video-screen" class="relative w-full aspect-video rounded-3xl bg-gradient-to-br from-[#14072e] via-[#220b4d] to-[#090514] border border-purple-500/40 shadow-neon overflow-hidden flex flex-col justify-between select-none">
+                
+                <!-- Real HTML5 MP4 Video Container (Hidden when using simulated/embed) -->
+                <video id="real-mp4-player" class="hidden absolute inset-0 w-full h-full object-contain bg-black z-20" controls playsinline></video>
+
+                <!-- Real YouTube / Embed Iframe Container (Hidden when using simulated/mp4) -->
+                <iframe id="real-embed-player" class="hidden absolute inset-0 w-full h-full border-0 bg-black z-20" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+                <!-- Top Overlay Info inside Player -->
+                <div class="p-4 sm:p-6 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent z-10">
+                    <div class="flex items-center gap-2">
+                        <span id="player-badge-audio" class="px-2.5 py-1 rounded-md bg-neon-purple text-white text-xs font-bold">ซับไทย (TH Sub)</span>
+                        <span id="player-badge-server" class="px-2.5 py-1 rounded-md bg-black/60 text-fuchsia-300 border border-fuchsia-500/30 text-xs font-mono">Server หลัก 1080p</span>
+                    </div>
+                    <span class="text-xs font-mono text-purple-200/80 bg-black/50 px-2.5 py-1 rounded-md">60 FPS • HDR</span>
+                </div>
+
+                <!-- Center Animated Visual Stage -->
+                <div onclick="togglePlayPause()" class="flex-1 flex flex-col items-center justify-center p-4 cursor-pointer relative z-10 group">
+                    <!-- Glowing Ring + Anime Emoji/Art -->
+                    <div class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-neon-purple to-neon-fuchsia p-1 shadow-neon-strong mb-4 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-full bg-void-950 flex items-center justify-center text-5xl sm:text-6xl">
+                            <span id="player-center-emoji">⚔️</span>
+                        </div>
+                    </div>
+
+                    <!-- Equalizer Animation Bars -->
+                    <div id="player-wave-bars" class="flex items-end gap-1.5 h-8 mb-3">
+                        <span class="wave-bar w-1.5 h-full bg-neon-purple rounded-full"></span>
+                        <span class="wave-bar w-1.5 h-full bg-neon-fuchsia rounded-full"></span>
+                        <span class="wave-bar w-1.5 h-full bg-purple-400 rounded-full"></span>
+                        <span class="wave-bar w-1.5 h-full bg-neon-fuchsia rounded-full"></span>
+                        <span class="wave-bar w-1.5 h-full bg-neon-purple rounded-full"></span>
+                    </div>
+
+                    <p id="player-status-overlay" class="font-heading font-bold text-sm sm:text-lg text-white text-center drop-shadow">
+                        กำลังเล่น: ตอนที่ 1
+                    </p>
+                    <p id="player-subtitle-preview" class="mt-2 px-4 py-1.5 rounded-lg bg-black/75 text-amber-200 text-xs sm:text-sm font-medium border border-white/10 max-w-lg text-center">
+                        "พลังที่หลับใหลอยู่ในเงามืด... กำลังจะตื่นขึ้นในค่ำคืนนี้!"
+                    </p>
+                </div>
+
+                <!-- Bottom Player Control Bar -->
+                <div class="p-4 sm:p-5 bg-gradient-to-t from-black/90 via-black/70 to-transparent z-10 space-y-3">
+                    <!-- Clickable Progress Bar -->
+                    <div onclick="seekVideoProgress(event)" class="w-full h-2 bg-white/20 hover:h-3 rounded-full cursor-pointer overflow-hidden transition-all relative">
+                        <div id="player-progress-fill" class="h-full bg-gradient-to-r from-neon-purple via-neon-fuchsia to-pink-500 rounded-full transition-all duration-200" style="width: 12%;"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <button onclick="togglePlayPause()" id="player-play-btn" class="w-9 h-9 rounded-xl bg-neon-purple hover:bg-neon-fuchsia text-white flex items-center justify-center transition-colors">
+                                <i data-lucide="pause" class="w-4 h-4 fill-white"></i>
+                            </button>
+
+                            <button onclick="toggleMuteAudio()" id="player-mute-btn" class="text-purple-200 hover:text-white transition-colors">
+                                <i data-lucide="volume-2" class="w-5 h-5"></i>
+                            </button>
+
+                            <input type="range" id="player-volume-slider" min="0" max="100" value="85" oninput="changeVolume(this.value)" class="hidden sm:block w-20 accent-fuchsia-500 cursor-pointer">
+
+                            <span id="player-time-display" class="text-xs font-mono text-purple-200">02:54 / 24:00</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="nextEpisodeInPlayer()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-neon-purple text-white text-xs font-semibold flex items-center gap-1 transition-colors">
+                                <span>ตอนถัดไป</span>
+                                <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="toggleSimulatedFullscreen()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors" title="ขยายเต็มจอจำลอง">
+                                <i data-lucide="maximize" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Server, Audio Track & Social Action Controls -->
+            <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-void-900 border border-purple-500/25 rounded-2xl p-4 sm:p-5">
+                
+                <!-- Server Selector -->
+                <div class="lg:col-span-5 flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-purple-300 mr-1">ตัวเล่น:</span>
+                    <button onclick="selectVideoServer('Server หลัก 1080p', this)" class="server-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-neon-purple text-white shadow-neon transition-all">
+                        Server หลัก 1080p
+                    </button>
+                    <button onclick="selectVideoServer('Server สำรอง 1', this)" class="server-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/25 transition-all">
+                        สำรอง 1
+                    </button>
+                    <button onclick="selectVideoServer('Server สำรอง 2', this)" class="server-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/25 transition-all">
+                        สำรอง 2
+                    </button>
+                </div>
+
+                <!-- Sub / Dub Switcher -->
+                <div class="lg:col-span-3 flex items-center gap-2">
+                    <span class="text-xs font-bold text-purple-300 mr-1">เสียง:</span>
+                    <button onclick="selectAudioTrack('ซับไทย (TH Sub)', this)" class="audio-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-neon-fuchsia text-white transition-all">
+                        ซับไทย
+                    </button>
+                    <button onclick="selectAudioTrack('พากย์ไทย (TH Dub)', this)" class="audio-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/25 transition-all">
+                        พากย์ไทย
+                    </button>
+                </div>
+
+                <!-- Like, Bookmark, Share, Report -->
+                <div class="lg:col-span-4 flex flex-wrap items-center lg:justify-end gap-2">
+                    <button onclick="toggleLikeCurrentAnime()" id="player-like-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-void-800 hover:bg-pink-600/30 text-purple-100 border border-purple-500/25 text-xs font-semibold transition-all">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 text-pink-400"></i>
+                        <span id="player-like-count">1.2K</span>
+                    </button>
+                    <button onclick="toggleBookmarkCurrentPlayer()" id="player-bookmark-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-void-800 hover:bg-neon-purple text-purple-100 border border-purple-500/25 text-xs font-semibold transition-all">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5 text-fuchsia-400"></i>
+                        <span>โปรด</span>
+                    </button>
+                    <button onclick="shareCurrentAnime()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-void-800 hover:bg-void-700 text-purple-100 border border-purple-500/25 text-xs font-semibold transition-all">
+                        <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                        <span>แชร์</span>
+                    </button>
+                    <button onclick="showToast('ส่งรายงานแจ้งไฟล์เสียไปยังทีมงานเรียบร้อยแล้ว ขอบคุณครับ!', 'warning')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-800 text-rose-300 border border-rose-500/30 text-xs font-semibold transition-all">
+                        <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                        <span>แจ้งเสีย</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Episode Selector Grid (EP 1 - 12) -->
+            <div class="mt-5 bg-void-900 border border-purple-500/25 rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-heading font-bold text-base text-white flex items-center gap-2">
+                        <i data-lucide="list-video" class="w-5 h-5 text-fuchsia-400"></i>
+                        <span>เลือกตอนรับชม (Episode 1 - 12)</span>
+                    </h3>
+                    <span class="text-xs text-purple-300/75">คลิกเพื่อเปลี่ยนตอน</span>
+                </div>
+                <div id="player-episodes-grid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-12 gap-2">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Anime Synopsis + Interactive Comments Section -->
+            <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Synopsis Info -->
+                <div class="lg:col-span-5 bg-void-900 border border-purple-500/25 rounded-2xl p-5 space-y-3 h-fit">
+                    <h3 class="font-heading font-bold text-base text-white">เรื่องย่อ & ข้อมูลอนิเมะ</h3>
+                    <p id="player-synopsis-text" class="text-xs sm:text-sm text-purple-200/80 leading-relaxed"></p>
+                    <div class="pt-3 border-t border-purple-500/20 flex flex-wrap gap-2 text-xs">
+                        <span id="player-meta-genre" class="px-2.5 py-1 rounded-lg bg-void-800 text-fuchsia-300 font-semibold"></span>
+                        <span id="player-meta-rating" class="px-2.5 py-1 rounded-lg bg-void-800 text-amber-300 font-semibold"></span>
+                    </div>
+                </div>
+
+                <!-- Interactive Comments Box -->
+                <div class="lg:col-span-7 bg-void-900 border border-purple-500/25 rounded-2xl p-5">
+                    <h3 class="font-heading font-bold text-base text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="message-square" class="w-5 h-5 text-neon-purple"></i>
+                        <span>คอมเมนต์พูดคุยใต้คลิป (<span id="comment-total-count">0</span>)</span>
+                    </h3>
+
+                    <!-- Add Comment Form -->
+                    <form onsubmit="submitNewComment(event)" class="flex flex-col sm:flex-row gap-2.5 mb-5">
+                        <input type="text" id="comment-username-input" placeholder="ชื่อเล่นของคุณ (ไม่บังคับ)" class="sm:w-44 px-3.5 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-xs sm:text-sm text-white placeholder-purple-300/50 outline-none focus:border-neon-fuchsia">
+                        <input type="text" id="comment-text-input" required placeholder="พิมพ์ความคิดเห็นเกี่ยวกับตอนนี้..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-xs sm:text-sm text-white placeholder-purple-300/50 outline-none focus:border-neon-fuchsia">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-neon-purple to-neon-fuchsia hover:opacity-90 text-white font-bold text-xs sm:text-sm shadow-neon transition-all shrink-0">
+                            ส่งคอมเมนต์
+                        </button>
+                    </form>
+
+                    <!-- Comments List -->
+                    <div id="player-comments-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== BOOKMARK DRAWER SIDEBAR ======================== -->
+    <!-- ===================================================================== -->
+    <div id="bookmark-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-sm">
+        <div class="bg-void-900 border-l border-purple-500/30 w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="p-5 border-b border-purple-500/25 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="bookmark" class="w-5 h-5 text-fuchsia-400 fill-fuchsia-400"></i>
+                    <h3 class="font-heading font-bold text-lg text-white">รายการโปรดของคุณ</h3>
+                </div>
+                <button onclick="closeBookmarkDrawer()" class="p-2 rounded-xl bg-void-800 hover:bg-void-700 text-purple-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="bookmark-drawer-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== ADMIN BACK-OFFICE MODAL (FIRESTORE) ============ -->
+    <!-- ===================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-void-950/95 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            
+            <!-- Admin Header -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-purple-500/25">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-fuchsia flex items-center justify-center text-white shadow-neon">
+                        <i data-lucide="database" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-lg sm:text-xl text-white">ระบบจัดการหลังบ้าน AWeedWatcher Admin</h2>
+                        <p id="admin-db-badge" class="text-xs text-emerald-400 font-medium">Cloud Firestore: anima-6e795</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="admin-logout-btn" onclick="logoutAdmin()" class="hidden px-3.5 py-2 rounded-xl bg-void-800 hover:bg-void-700 text-purple-200 text-xs font-bold border border-purple-500/30">
+                        ออกจากระบบแอดมิน
+                    </button>
+                    <button onclick="closeAdminModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-void-800 hover:bg-rose-600 text-purple-100 hover:text-white text-xs sm:text-sm font-bold border border-purple-500/30 transition-all">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                        <span>ปิดหน้าแอดมิน</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Login Gate -->
+            <div id="admin-login-box" class="max-w-md mx-auto my-10 p-6 sm:p-8 rounded-3xl bg-void-900 border border-purple-500/35 shadow-neon text-center space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-purple to-neon-fuchsia mx-auto flex items-center justify-center text-white shadow-neon-strong">
+                    <i data-lucide="lock" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-xl text-white">เข้าสู่ระบบผู้ดูแลระบบ</h3>
+                    <p class="text-xs sm:text-sm text-purple-300/75 mt-1">จัดการฐานข้อมูลอนิเมะบน Firebase Firestore (anima-6e795)</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-3 text-left">
+                    <div>
+                        <label class="block text-xs font-semibold text-purple-200 mb-1.5">รหัสผ่านแอดมิน (ค่าเริ่มต้น: admin1234)</label>
+                        <input type="password" id="admin-password-input" required placeholder="กรอกรหัสผ่าน..." class="w-full px-4 py-3 rounded-xl bg-void-800 border border-purple-500/35 text-sm text-white outline-none focus:border-neon-fuchsia">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-neon-purple to-neon-fuchsia hover:opacity-95 text-white font-heading font-bold text-sm shadow-neon transition-all">
+                        เข้าสู่ระบบหลังบ้าน
+                    </button>
+                </form>
+                <div class="pt-2 border-t border-purple-500/20">
+                    <button onclick="quickDemoAdminLogin()" class="w-full py-2.5 rounded-xl bg-void-800 hover:bg-void-700 text-fuchsia-300 border border-fuchsia-500/30 text-xs font-bold transition-all">
+                        ⚡ ล็อกอินด่วน (1-Click Demo Admin)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard Workspace (Hidden until logged in) -->
+            <div id="admin-workspace" class="hidden space-y-6">
+                
+                <!-- Quick Action Bar -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-void-900 border border-purple-500/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-heading font-bold text-sm sm:text-base text-white">ซิงก์ข้อมูลเริ่มต้นขึ้น Cloud Firestore</h3>
+                        <p class="text-xs text-purple-300/75">กดปุ่มด้านขวาเพื่อส่งรายการอนิเมะตัวอย่าง 12 เรื่องเข้าสู่คอลเลกชัน <code class="text-fuchsia-300">animes</code> ในโปรเจกต์ <code class="text-fuchsia-300">anima-6e795</code></p>
+                    </div>
+                    <button onclick="seedSampleAnimesToFirestore()" id="seed-firestore-btn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-90 text-white text-xs font-bold shadow flex items-center gap-2 shrink-0 transition-all">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span>นำเข้าข้อมูลตัวอย่าง 12 เรื่องขึ้น Firestore</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Add New Anime Form -->
+                    <div class="lg:col-span-5 bg-void-900 border border-purple-500/25 rounded-2xl p-5 sm:p-6 h-fit">
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-white mb-4 flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-5 h-5 text-fuchsia-400"></i>
+                            <span>เพิ่มอนิเมะเรื่องใหม่ลง Firestore</span>
+                        </h3>
+
+                        <form onsubmit="handleAddAnimeSubmit(event)" class="space-y-3.5 text-xs sm:text-sm">
+                            <div>
+                                <label class="block text-xs font-semibold text-purple-200 mb-1">ชื่อเรื่องภาษาไทย *</label>
+                                <input type="text" id="admin-title-th" required placeholder="เช่น จอมเวทแห่งรัตติกาล" class="w-full px-3.5 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-white outline-none focus:border-neon-fuchsia">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-purple-200 mb-1">ชื่อเรื่องภาษาอังกฤษ</label>
+                                <input type="text" id="admin-title-en" placeholder="เช่น Nocturne Archmage" class="w-full px-3.5 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-white outline-none focus:border-neon-fuchsia">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-purple-200 mb-1">หมวดหมู่ *</label>
+                                    <select id="admin-genre" class="w-full px-3 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-white outline-none focus:border-neon-fuchsia">
+                                        <option value="Action">Action (แอคชั่น)</option>
+                                        <option value="Isekai">Isekai (ต่างโลก)</option>
+                                        <option value="Fantasy">Fantasy (แฟนตาซี)</option>
+                                        <option value="Romance">Romance (โรแมนติก)</option>
+                                        <option value="Thriller">Thriller (ระทึกขวัญ)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-purple-200 mb-1">จำนวนตอน *</label>
+                                    <input type="number" id="admin-episodes" min="1" max="500" value="12" required class="w-full px-3.5 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-white outline-none focus:border-neon-fuchsia">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-purple-200 mb-1">ระบบเสียง *</label>
+                                    <select id="admin-audio-type" class="w-full px-3 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-white outline-none focus:border-neon-fuchsia">
+                                        <option value="sub">ซับไทย (TH Sub)</option>
+                                        <option value="both">ซับไทย + พากย์ไทย</option>
+                                        <option value="movie">เดอะมูฟวี่ (Movie)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-purple-200 mb-1">คะแนนเรตติ้ง (1-10)</label>
+                                    <input type="number" id="admin-rating" step="0.1" min="1" max="10" value="9.5" class="w-full px-3.5 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-white outline-none focus:border-neon-fuchsia">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-purple-200 mb-1">ลิงก์รูปภาพปก (เว้นว่างได้ ระบบสร้างปกให้)</label>
+                                <input type="url" id="admin-poster-url" placeholder="https://example.com/poster.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-white outline-none focus:border-neon-fuchsia">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-purple-200 mb-1">ลิงก์วิดีโอ (.mp4 หรือ YouTube/Embed URL)</label>
+                                <input type="url" id="admin-video-url" placeholder="https://example.com/ep1.mp4 หรือลิงก์ YouTube" class="w-full px-3.5 py-2.5 rounded-xl bg-void-800 border border-purple-500/30 text-white outline-none focus:border-neon-fuchsia">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-purple-200 mb-1">เรื่องย่อ</label>
+                                <textarea id="admin-synopsis" rows="2" placeholder="กรอกเรื่องย่อสั้นๆ..." class="w-full px-3.5 py-2 rounded-xl bg-void-800 border border-purple-500/30 text-white outline-none focus:border-neon-fuchsia"></textarea>
+                            </div>
+
+                            <button type="submit" id="admin-save-anime-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-neon-purple to-neon-fuchsia hover:opacity-95 text-white font-heading font-bold text-sm shadow-neon transition-all">
+                                + บันทึกอนิเมะลง Cloud Firestore
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Manage Existing Anime List -->
+                    <div class="lg:col-span-7 bg-void-900 border border-purple-500/25 rounded-2xl p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-heading font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                                <i data-lucide="film" class="w-5 h-5 text-neon-purple"></i>
+                                <span>รายการอนิเมะทั้งหมด (<span id="admin-anime-count">0</span> เรื่อง)</span>
+                            </h3>
+                            <span class="text-xs text-purple-300/75">อัปเดตแบบเรียลไทม์</span>
+                        </div>
+
+                        <div id="admin-anime-list" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== FIREBASE MODULAR SDK & APP LOGIC =============== -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            getDocs,
+            deleteDoc,
+            doc,
+            onSnapshot,
+            serverTimestamp,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // --- USER'S LATEST EMBEDDED FIREBASE CONFIGURATION (Project: anima-6e795) ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyDNUmSypk18sjs_o2bLNc2-UmNzCxinuhM",
+            authDomain: "anima-6e795.firebaseapp.com",
+            projectId: "anima-6e795",
+            storageBucket: "anima-6e795.firebasestorage.app",
+            messagingSenderId: "18188526285",
+            appId: "1:18188526285:web:6e9fb7e591a4cc9b84ff84",
+            measurementId: "G-9QNYY6Q8QQ"
+        };
+
+        // --- 1. DEFAULT FALLBACK ANIME DATABASE (12 Rich Entries) ---
+        const DEFAULT_ANIME_SEED = [
+            {
+                id: 'a1',
+                titleTh: 'จักรพรรดิเงาม่วงพิชิตดันเจี้ยน',
+                titleEn: 'Violet Shadow Monarch',
+                genre: 'Action',
+                rating: 9.8,
+                views: 98500,
+                latestEp: 12,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: true,
+                isMovie: false,
+                isHot: true,
+                featured: true,
+                emoji: '⚔️',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-purple-900 via-indigo-950 to-fuchsia-900',
+                synopsis: 'ในโลกที่ประตูมิติเชื่อมต่อกับดันเจี้ยนมรณะ เด็กหนุ่มแรงก์ต่ำสุดได้รับระบบลึกลับสีม่วงที่ทำให้เขาสามารถอัปเลเวลและปลุกกองทัพเงาขึ้นมาต่อสู้ได้เพียงลำพัง'
+            },
+            {
+                id: 'a2',
+                titleTh: 'เกิดใหม่ทั้งทีกลายเป็นจอมเวทแห่งรัตติกาล',
+                titleEn: 'Reborn as the Nocturne Archmage',
+                genre: 'Isekai',
+                rating: 9.6,
+                views: 87400,
+                latestEp: 12,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: true,
+                isMovie: false,
+                isHot: true,
+                featured: true,
+                emoji: '🌀',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-fuchsia-900 via-purple-950 to-violet-900',
+                synopsis: 'โปรแกรมเมอร์หนุ่มหลุดเข้าไปในเกมแฟนตาซีที่เขาเคยเขียนโค้ดไว้ พร้อมค่าพลังเวทมนตร์อนันต์และสกิลลับที่ไม่มีใครในต่างโลกรู้จัก'
+            },
+            {
+                id: 'a3',
+                titleTh: 'เนตรมารพันธสัญญาเลือด',
+                titleEn: 'Crimson Violet Demon Eyes',
+                genre: 'Fantasy',
+                rating: 9.5,
+                views: 76200,
+                latestEp: 11,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: false,
+                isMovie: false,
+                isHot: true,
+                featured: true,
+                emoji: '🔮',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-violet-950 via-purple-900 to-pink-900',
+                synopsis: 'การต่อสู้ระหว่างตระกูลผู้ใช้เวทโบราณกับอสูรจากต่างมิติ เด็กสาวผู้ครอบครองเนตรสีม่วงต้องทำพันธสัญญากับจอมมารเพื่อปกป้องเมืองหลวง'
+            },
+            {
+                id: 'a4',
+                titleTh: 'ซากุระใต้แสงจันทร์สีม่วง',
+                titleEn: 'Sakura Under Violet Moonlight',
+                genre: 'Romance',
+                rating: 9.4,
+                views: 68900,
+                latestEp: 12,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: true,
+                isMovie: false,
+                isHot: false,
+                featured: true,
+                emoji: '🌸',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-pink-900 via-purple-900 to-indigo-950',
+                synopsis: 'เรื่องราวความรักสุดละมุนของนักเรียนหนุ่มชมรมดาราศาสตร์กับรุ่นพี่สาวสุดลึกลับที่มักปรากฏตัวบนดาดฟ้าโรงเรียนเฉพาะคืนพระจันทร์สีม่วง'
+            },
+            {
+                id: 'a5',
+                titleTh: 'ไซเบอร์พังก์: นักล่าวิญญาณนีออน',
+                titleEn: 'Neon Soul Hunter 2099',
+                genre: 'Action',
+                rating: 9.3,
+                views: 64100,
+                latestEp: 10,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: true,
+                isMovie: false,
+                isHot: true,
+                featured: false,
+                emoji: '🦾',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-indigo-950 via-violet-900 to-fuchsia-950',
+                synopsis: 'ในมหานครนีออนที่มนุษย์ดัดแปลงร่างกายด้วยไซเบอร์แวร์ นักล่าค่าหัวต้องไขปริศนาไวรัสดิจิทัลที่ควบคุมจิตใจผู้คน'
+            },
+            {
+                id: 'a6',
+                titleTh: 'เกมมรณะหอคอยมายา',
+                titleEn: 'Illusion Tower Death Game',
+                genre: 'Thriller',
+                rating: 9.2,
+                views: 59800,
+                latestEp: 12,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: false,
+                isMovie: false,
+                isHot: false,
+                featured: false,
+                emoji: '🎭',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-purple-950 via-slate-900 to-fuchsia-950',
+                synopsis: 'ผู้เล่น 1,000 คนถูกขังอยู่ในหอคอยปริศนา มีเพียงผู้ที่ไขกลอุบายและเอาชนะผู้พิทักษ์แต่ละชั้นได้เท่านั้นจึงจะมีชีวิตรอดกลับสู่โลกจริง'
+            },
+            {
+                id: 'a7',
+                titleTh: 'บันทึกการเดินทางของแม่มดแห่งดวงดาว',
+                titleEn: 'Starlight Witch Chronicles',
+                genre: 'Fantasy',
+                rating: 9.1,
+                views: 54300,
+                latestEp: 9,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: true,
+                isMovie: false,
+                isHot: false,
+                featured: false,
+                emoji: '✨',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-violet-900 via-indigo-900 to-purple-950',
+                synopsis: 'การผจญภัยแสนอบอุ่นและน่าตื่นเต้นของแม่มดฝึกหัดที่ออกเดินทางรวบรวมเศษเสี้ยวแห่งดวงดาวทั่วทวีปเวทมนตร์'
+            },
+            {
+                id: 'a8',
+                titleTh: 'สกิลทำอาหารสุดโกงในต่างโลก',
+                titleEn: 'Overpowered Chef in Another World',
+                genre: 'Isekai',
+                rating: 9.0,
+                views: 71200,
+                latestEp: 12,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: true,
+                isMovie: false,
+                isHot: true,
+                featured: false,
+                emoji: '🍜',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-amber-900/70 via-purple-950 to-fuchsia-950',
+                synopsis: 'เชฟหนุ่มถูกอัญเชิญไปต่างโลกพร้อมสกิล "วัตถุดิบอนันต์" อาหารทุกจานที่เขาทำช่วยเพิ่มค่าสเตตัสให้เหล่าอัศวินและมังกรจนติดใจ'
+            },
+            {
+                id: 'a9',
+                titleTh: 'เดอะมูฟวี่: ปริศนาข้ามกาลเวลาสีม่วง',
+                titleEn: 'Violet Paradox: The Movie',
+                genre: 'Thriller',
+                rating: 9.7,
+                views: 91000,
+                latestEp: 1,
+                totalEp: 1,
+                hasSub: true,
+                hasDub: true,
+                isMovie: true,
+                isHot: true,
+                featured: false,
+                emoji: '🎬',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-fuchsia-950 via-indigo-950 to-purple-900',
+                synopsis: 'ภาพยนตร์อนิเมะฟอร์มยักษ์ เมื่อนาฬิกาโบราณย้อนเวลาพาเด็กสาวกลับไปแก้ไขโศกนาฏกรรมในอดีต แต่ทุกการเปลี่ยนแปลงกลับสร้างเส้นเวลาใหม่ที่อันตรายกว่าเดิม'
+            },
+            {
+                id: 'a10',
+                titleTh: 'คุณหนูจอมเย็นชากับนายจอมป่วน',
+                titleEn: 'Ice Queen & Troublemaker',
+                genre: 'Romance',
+                rating: 8.9,
+                views: 49500,
+                latestEp: 11,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: false,
+                isMovie: false,
+                isHot: false,
+                featured: false,
+                emoji: '💌',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-pink-950 via-purple-950 to-violet-900',
+                synopsis: 'เรื่องราวสุดฮาและชวนเขินเมื่อประธานนักเรียนสุดเนี้ยบต้องมาเป็นติวเตอร์ส่วนตัวให้กับหนุ่มนักกีฬาจอมกวนประจำห้อง'
+            },
+            {
+                id: 'a11',
+                titleTh: 'ดาบผ่ามิติอสูรทมิฬ',
+                titleEn: 'Abyssal Blade Slayer',
+                genre: 'Action',
+                rating: 9.5,
+                views: 83400,
+                latestEp: 12,
+                totalEp: 12,
+                hasSub: true,
+                hasDub: true,
+                isMovie: false,
+                isHot: true,
+                featured: false,
+                emoji: '🗡️',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-purple-950 via-violet-900 to-indigo-950',
+                synopsis: 'นักดาบหนุ่มผู้สืบทอดเพลงดาบแห่งความมืดออกเดินทางกำจัดจอมอสูรทั้งเจ็ดเพื่อปลดปล่อยคำสาปของน้องสาว'
+            },
+            {
+                id: 'a12',
+                titleTh: 'เดอะมูฟวี่: บทเพลงแห่งอาณาจักรลอยฟ้า',
+                titleEn: 'Aria of the Floating Kingdom',
+                genre: 'Fantasy',
+                rating: 9.3,
+                views: 62000,
+                latestEp: 1,
+                totalEp: 1,
+                hasSub: true,
+                hasDub: true,
+                isMovie: true,
+                isHot: false,
+                featured: false,
+                emoji: '🎵',
+                posterUrl: '',
+                videoUrl: '',
+                gradient: 'from-indigo-900 via-purple-900 to-fuchsia-950',
+                synopsis: 'ภาพยนตร์แฟนตาซีสุดตระการตา เมื่อเสียงเพลงของนักร้องสาวคือกุญแจสำคัญในการประคองเกาะลอยฟ้าไม่ให้ร่วงหล่นลงสู่หุบเหว'
+            }
+        ];
+
+        // --- 2. WEEKLY SCHEDULE DATA ---
+        const WEEKLY_SCHEDULE = {
+            Mon: [
+                { time: '21:00 น.', animeId: 'a1', ep: 'ตอนที่ 12 (จบซีซั่น)' },
+                { time: '22:30 น.', animeId: 'a5', ep: 'ตอนที่ 10' }
+            ],
+            Tue: [
+                { time: '20:00 น.', animeId: 'a4', ep: 'ตอนที่ 12' },
+                { time: '23:00 น.', animeId: 'a6', ep: 'ตอนที่ 12' }
+            ],
+            Wed: [
+                { time: '21:30 น.', animeId: 'a2', ep: 'ตอนที่ 12' },
+                { time: '22:00 น.', animeId: 'a10', ep: 'ตอนที่ 11' }
+            ],
+            Thu: [
+                { time: '20:30 น.', animeId: 'a7', ep: 'ตอนที่ 9' },
+                { time: '23:15 น.', animeId: 'a3', ep: 'ตอนที่ 11' }
+            ],
+            Fri: [
+                { time: '21:00 น.', animeId: 'a8', ep: 'ตอนที่ 12' },
+                { time: '22:45 น.', animeId: 'a11', ep: 'ตอนที่ 12' }
+            ],
+            Sat: [
+                { time: '19:30 น.', animeId: 'a9', ep: 'The Movie (Full HD)' },
+                { time: '21:00 น.', animeId: 'a1', ep: 'ตอนพิเศษ OVA' }
+            ],
+            Sun: [
+                { time: '20:00 น.', animeId: 'a12', ep: 'The Movie (พากย์ไทย)' },
+                { time: '22:00 น.', animeId: 'a2', ep: 'ตอนที่ 12 (พากย์ไทย)' }
+            ]
+        };
+
+        // --- 3. SAFE STORAGE & ICON HELPERS ---
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        function safeStorageGet(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function safeStorageSet(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (err) {
+                // Ignore storage quota or private mode errors
+            }
+        }
+
+        // --- 4. APPLICATION STATE ---
+        let ANIME_LIST = [...DEFAULT_ANIME_SEED];
+        let firestoreAnimes = [];
+        let isFirestoreConnected = false;
+        let db = null;
+
+        let currentHeroIdx = 0;
+        let currentGenre = 'all';
+        let currentQuickNav = 'all';
+        let bookmarks = safeStorageGet('aweedwatcher_bookmarks', ['a1', 'a4']);
+        let localCommentsByAnime = safeStorageGet('aweedwatcher_comments', {
+            a1: [
+                { user: 'ShadowKun', text: 'ฉากปลุกกองทัพเงาตอนนี้โคตรเดือด เอฟเฟกต์สีม่วงสวยจัด!', time: '5 นาทีที่แล้ว' },
+                { user: 'VioletLover', text: 'ซับไทยแปลลื่นไหลมากครับ รอตอนต่อไปไม่ไหวแล้ว', time: '24 นาทีที่แล้ว' }
+            ]
+        });
+        let firestoreComments = [];
+
+        // Video Player State
+        let activeAnime = null;
+        let activeEpisode = 1;
+        let isPlaying = true;
+        let isMuted = false;
+        let progressPercent = 14;
+        let progressInterval = null;
+        let likedSet = new Set();
+        let isAdminLoggedIn = false;
+
+        const SUBTITLE_LINES = [
+            '"พลังที่หลับใหลอยู่ในเงามืด... กำลังจะตื่นขึ้นในค่ำคืนนี้!"',
+            '"ต่อให้ต้องเผชิญหน้ากับศัตรูนับหมื่น ข้าก็จะไม่ถอยแม้แต่ก้าวเดียว!"',
+            '"แสงจันทร์สีม่วงส่องสว่าง... พันธสัญญาของพวกเราเริ่มต้นขึ้นแล้ว"',
+            '"จงดูไว้ให้ดี นี่แหละคือขีดจำกัดใหม่ของข้า!"'
+        ];
+
+        // --- 5. FIREBASE INITIALIZATION & REAL-TIME LISTENERS ---
+        function setDbStatus(connected, labelText) {
+            isFirestoreConnected = connected;
+            const dot = document.getElementById('db-status-dot');
+            const text = document.getElementById('db-status-text');
+            const adminBadge = document.getElementById('admin-db-badge');
+
+            if (dot && text) {
+                dot.className = connected
+                    ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                    : 'w-2 h-2 rounded-full bg-amber-400';
+                text.textContent = labelText;
+            }
+            if (adminBadge) {
+                adminBadge.textContent = labelText;
+                adminBadge.className = connected
+                    ? 'text-xs text-emerald-400 font-semibold'
+                    : 'text-xs text-amber-400 font-semibold';
+            }
+        }
+
+        function initFirebaseConnection() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                try {
+                    getAnalytics(app);
+                } catch (analyticsErr) {
+                    console.warn("Firebase Analytics skipped:", analyticsErr);
+                }
+                db = getFirestore(app);
+
+                // Listen to 'animes' collection in real time
+                const animesQuery = query(collection(db, "animes"), orderBy("createdAt", "desc"));
+                onSnapshot(animesQuery, (snapshot) => {
+                    const cloudItems = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudItems.push({
+                            ...docSnap.data(),
+                            firestoreId: docSnap.id,
+                            id: docSnap.id
+                        });
+                    });
+
+                    firestoreAnimes = cloudItems;
+                    if (cloudItems.length > 0) {
+                        ANIME_LIST = cloudItems;
+                        setDbStatus(true, `Cloud Firestore: anima-6e795 (เชื่อมต่อแล้ว • ${cloudItems.length} เรื่องในฐานข้อมูล)`);
+                    } else {
+                        ANIME_LIST = [...DEFAULT_ANIME_SEED];
+                        setDbStatus(true, "Cloud Firestore: anima-6e795 (เชื่อมต่อแล้ว • กำลังแสดงข้อมูลตัวอย่าง กดนำเข้าในหน้าแอดมินได้)");
+                    }
+
+                    renderHeroSlide();
+                    renderAnimeGrid();
+                    renderAdminAnimeList();
+                }, (error) => {
+                    console.warn("Firestore animes listener fallback:", error);
+                    ANIME_LIST = [...DEFAULT_ANIME_SEED];
+                    setDbStatus(false, "Cloud Firestore: anima-6e795 (โหมดสำรอง - กรุณาเปิด Test Mode ใน Firestore Rules)");
+                    renderHeroSlide();
+                    renderAnimeGrid();
+                    renderAdminAnimeList();
+                });
+
+                // Listen to 'comments' collection in real time
+                const commentsQuery = query(collection(db, "comments"), orderBy("createdAt", "desc"));
+                onSnapshot(commentsQuery, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((docSnap) => {
+                        list.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    firestoreComments = list;
+                    if (activeAnime) {
+                        renderPlayerComments();
+                    }
+                }, (err) => {
+                    console.warn("Firestore comments listener fallback:", err);
+                });
+
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                setDbStatus(false, "โหมดออฟไลน์สำรอง (Local Storage)");
+            }
+        }
+
+        // --- 6. INITIALIZATION ON DOM READY ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHeroSlide();
+            renderAnimeGrid();
+            selectScheduleDay('Mon');
+            updateBookmarkBadge();
+            refreshIcons();
+            initFirebaseConnection();
+
+            setInterval(() => {
+                changeHeroSlide(1);
+            }, 7000);
+        });
+
+        // Toast Helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'warning' ? 'border-amber-500/50 bg-void-900' : 'border-fuchsia-500/50 bg-void-900';
+            const iconColor = type === 'warning' ? 'text-amber-400' : 'text-fuchsia-400';
+            const iconName = type === 'warning' ? 'alert-triangle' : 'sparkles';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl ${borderClass} border text-white text-xs sm:text-sm font-medium shadow-neon transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 ${iconColor} shrink-0"></i>
+                <span class="flex-1">${message}</span>
+            `;
+            container.appendChild(toast);
+            refreshIcons();
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav-menu').classList.toggle('hidden');
+        }
+
+        // --- 7. HERO SPOTLIGHT SLIDER ---
+        function renderHeroSlide() {
+            const featuredCandidates = ANIME_LIST.filter(a => a.featured);
+            const featuredList = featuredCandidates.length > 0 ? featuredCandidates : ANIME_LIST.slice(0, 4);
+            if (featuredList.length === 0) return;
+
+            const item = featuredList[currentHeroIdx % featuredList.length];
+            const isBookmarked = bookmarks.includes(item.id);
+            const posterHtml = item.posterUrl
+                ? `<img src="${item.posterUrl}" alt="${item.titleTh}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="absolute inset-0 w-full h-full object-cover">`
+                : '';
+
+            const slideContainer = document.getElementById('hero-slide-content');
+            slideContainer.innerHTML = `
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-full bg-gradient-to-r from-neon-purple to-neon-fuchsia text-white text-xs font-bold shadow-neon">
+                            ★ SPOTLIGHT #${(currentHeroIdx % featuredList.length) + 1}
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-void-800 border border-purple-500/30 text-amber-300 text-xs font-bold">
+                            ⭐ ${item.rating || 9.5}/10
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-void-800 border border-purple-500/30 text-purple-200 text-xs font-semibold">
+                            ${item.genre} • ${item.totalEp || 12} ตอน
+                        </span>
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                        ${item.titleTh}
+                    </h1>
+                    <p class="text-xs sm:text-sm font-medium text-fuchsia-300/90 tracking-wide uppercase">
+                        ${item.titleEn || 'AWEEDWATCHER EXCLUSIVE'}
+                    </p>
+
+                    <p class="text-sm sm:text-base text-purple-100/80 leading-relaxed max-w-2xl">
+                        ${item.synopsis || 'รับชมอนิเมะคุณภาพระดับ Full HD 1080p ฟรีไม่มีสะดุด พร้อมซับไทยและพากย์ไทย'}
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-3.5">
+                        <button onclick="openVideoPlayer('${item.id}', 1)" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-neon-purple via-neon-violet to-neon-fuchsia hover:opacity-95 text-white font-heading font-bold text-sm sm:text-base shadow-neon-strong flex items-center gap-2.5 transition-all active:scale-95">
+                            <i data-lucide="play" class="w-5 h-5 fill-white"></i>
+                            <span>รับชมตอนที่ 1</span>
+                        </button>
+
+                        <button onclick="toggleBookmark('${item.id}')" class="px-6 py-3.5 rounded-2xl bg-void-800/90 hover:bg-void-700 text-white border border-purple-500/40 font-heading font-semibold text-sm sm:text-base flex items-center gap-2 transition-all">
+                            <i data-lucide="bookmark" class="w-5 h-5 ${isBookmarked ? 'text-fuchsia-400 fill-fuchsia-400' : 'text-purple-300'}"></i>
+                            <span>${isBookmarked ? 'บันทึกในรายการโปรดแล้ว' : '+ บันทึกรายการโปรด'}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div onclick="openVideoPlayer('${item.id}', 1)" class="group cursor-pointer relative aspect-[16/10] sm:aspect-[4/3] rounded-3xl bg-gradient-to-br ${item.gradient || 'from-purple-900 via-indigo-950 to-fuchsia-900'} border border-purple-400/35 shadow-neon flex flex-col items-center justify-center p-6 overflow-hidden">
+                        ${posterHtml}
+                        <div class="${item.posterUrl ? 'hidden' : 'flex'} flex-col items-center justify-center">
+                            <span class="text-7xl sm:text-8xl group-hover:scale-110 transition-transform duration-300 drop-shadow-2xl">${item.emoji || '⚔️'}</span>
+                        </div>
+                        <div class="relative z-10 mt-4 flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-black/65 backdrop-blur-md text-xs font-bold text-white border border-white/10">FULL HD 1080P</span>
+                            ${item.hasDub ? '<span class="px-3 py-1 rounded-lg bg-fuchsia-600/90 text-xs font-bold text-white">พากย์ไทย</span>' : ''}
+                        </div>
+                        <div class="absolute inset-0 z-20 bg-purple-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-neon-fuchsia text-white flex items-center justify-center shadow-neon-strong">
+                                <i data-lucide="play" class="w-7 h-7 fill-white ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const dotsContainer = document.getElementById('hero-dots');
+            dotsContainer.innerHTML = featuredList.map((_, idx) => `
+                <button onclick="goToHeroSlide(${idx})" aria-label="สไลด์ ${idx + 1}" class="h-2.5 rounded-full transition-all ${idx === (currentHeroIdx % featuredList.length) ? 'w-8 bg-neon-fuchsia shadow-neon' : 'w-2.5 bg-purple-500/40 hover:bg-purple-400'}"></button>
+            `).join('');
+
+            refreshIcons();
+        }
+
+        function changeHeroSlide(step) {
+            const featuredCandidates = ANIME_LIST.filter(a => a.featured);
+            const len = featuredCandidates.length > 0 ? featuredCandidates.length : Math.min(4, ANIME_LIST.length);
+            if (len === 0) return;
+            currentHeroIdx = (currentHeroIdx + step + len) % len;
+            renderHeroSlide();
+        }
+
+        function goToHeroSlide(idx) {
+            currentHeroIdx = idx;
+            renderHeroSlide();
+        }
+
+        // --- 8. CATALOG FILTERING, SORTING & RENDERING ---
+        function resetAllFilters() {
+            currentGenre = 'all';
+            currentQuickNav = 'all';
+            document.getElementById('anime-search-input').value = '';
+            document.getElementById('anime-sort-select').value = 'latest';
+            document.getElementById('catalog-heading').textContent = 'อนิเมะอัปเดตล่าสุด';
+            updateGenrePillStyles();
+            renderAnimeGrid();
+        }
+
+        function setQuickNavFilter(mode) {
+            currentQuickNav = mode;
+            const headingMap = {
+                all: 'อนิเมะอัปเดตล่าสุด',
+                sub: 'อนิเมะซับไทยทั้งหมด',
+                dub: 'อนิเมะพากย์ไทยยอดนิยม',
+                movie: 'อนิเมะเดอะมูฟวี่ (The Movie)',
+                top: '🔥 จัดอันดับอนิเมะยอดฮิต'
+            };
+            document.getElementById('catalog-heading').textContent = headingMap[mode] || 'รายการอนิเมะ';
+            if (mode === 'top') {
+                document.getElementById('anime-sort-select').value = 'popular';
+            }
+            document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+            renderAnimeGrid();
+        }
+
+        function setGenreFilter(genre) {
+            currentGenre = genre;
+            updateGenrePillStyles();
+            renderAnimeGrid();
+        }
+
+        function updateGenrePillStyles() {
+            document.querySelectorAll('.genre-pill').forEach(btn => {
+                if (btn.dataset.genre === currentGenre) {
+                    btn.className = 'genre-pill active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-gradient-to-r from-neon-purple to-neon-fuchsia text-white shadow-neon transition-all';
+                } else {
+                    btn.className = 'genre-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-void-900 text-purple-200 hover:bg-void-800 border border-purple-500/25 transition-all';
+                }
+            });
+        }
+
+        function renderAnimeGrid() {
+            const grid = document.getElementById('anime-cards-grid');
+            const queryText = document.getElementById('anime-search-input').value.trim().toLowerCase();
+            const sortBy = document.getElementById('anime-sort-select').value;
+
+            let list = ANIME_LIST.filter(anime => {
+                const matchGenre = currentGenre === 'all' || anime.genre === currentGenre;
+                const matchSearch = (anime.titleTh || '').toLowerCase().includes(queryText) || (anime.titleEn || '').toLowerCase().includes(queryText);
+
+                let matchQuick = true;
+                if (currentQuickNav === 'sub') matchQuick = anime.hasSub !== false;
+                if (currentQuickNav === 'dub') matchQuick = Boolean(anime.hasDub);
+                if (currentQuickNav === 'movie') matchQuick = Boolean(anime.isMovie);
+
+                return matchGenre && matchSearch && matchQuick;
+            });
+
+            if (sortBy === 'popular') {
+                list.sort((a, b) => (b.views || 0) - (a.views || 0));
+            } else if (sortBy === 'rating') {
+                list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 rounded-3xl bg-void-900/80 border border-purple-500/25">
+                        <p class="text-5xl mb-3">🔮</p>
+                        <h3 class="font-heading font-bold text-lg text-white">ไม่พบอนิเมะที่ค้นหา</h3>
+                        <p class="text-xs sm:text-sm text-purple-300/75 mt-1">ลองเปลี่ยนคำค้นหา หรือกดรีเซ็ตตัวกรองหมวดหมู่</p>
+                        <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-neon-purple text-white text-xs font-bold">แสดงทั้งหมด</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(anime => {
+                const isBookmarked = bookmarks.includes(anime.id);
+                const latestEp = anime.latestEp || anime.totalEp || 12;
+                const epLabel = anime.isMovie ? 'The Movie' : `ตอนที่ ${latestEp} (ซับไทย)`;
+                const posterImg = anime.posterUrl
+                    ? `<img src="${anime.posterUrl}" alt="${anime.titleTh}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="absolute inset-0 w-full h-full object-cover">`
+                    : '';
+
+                return `
+                    <div class="group relative bg-void-900 rounded-2xl border border-purple-500/25 hover:border-neon-fuchsia overflow-hidden shadow-lg hover:shadow-neon transition-all duration-300 flex flex-col justify-between">
+                        
+                        <!-- Poster Area -->
+                        <div onclick="openVideoPlayer('${anime.id}', ${latestEp})" class="relative aspect-[3/4] bg-gradient-to-br ${anime.gradient || 'from-purple-900 via-indigo-950 to-fuchsia-900'} flex flex-col items-center justify-center p-4 cursor-pointer overflow-hidden">
+                            ${posterImg}
+                            <div class="${anime.posterUrl ? 'hidden' : 'flex'} items-center justify-center">
+                                <span class="text-6xl sm:text-7xl group-hover:scale-110 transition-transform duration-300 drop-shadow-xl">${anime.emoji || '🎬'}</span>
+                            </div>
+
+                            <!-- Top-Left Badges -->
+                            <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5">
+                                <span class="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold text-purple-100 border border-purple-400/25">
+                                    ${epLabel}
+                                </span>
+                                ${anime.hasDub ? `
+                                    <span class="w-fit px-2 py-0.5 rounded-md bg-neon-fuchsia text-[10px] font-extrabold text-white shadow">
+                                        พากย์ไทย
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- Top-Right HD / HOT Badges -->
+                            <div class="absolute top-2.5 right-2.5 z-10 flex flex-col items-end gap-1">
+                                <span class="px-1.5 py-0.5 rounded bg-neon-purple/90 text-[10px] font-extrabold text-white">HD</span>
+                                ${anime.isHot ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-[10px] font-extrabold text-white">HOT</span>' : ''}
+                            </div>
+
+                            <!-- Bottom Rating Overlay -->
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between text-[11px] font-bold">
+                                <span class="px-2 py-0.5 rounded-md bg-black/70 text-amber-300 flex items-center gap-1">
+                                    ⭐ ${anime.rating || 9.0}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-black/70 text-purple-200">
+                                    ${anime.genre}
+                                </span>
+                            </div>
+
+                            <!-- Hover Play Glow Overlay -->
+                            <div class="absolute inset-0 z-20 bg-void-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                                <div class="w-14 h-14 rounded-full bg-gradient-to-r from-neon-purple to-neon-fuchsia text-white flex items-center justify-center shadow-neon-strong scale-75 group-hover:scale-100 transition-transform duration-200">
+                                    <i data-lucide="play" class="w-6 h-6 fill-white ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Text Footer -->
+                        <div class="p-3.5 flex items-start justify-between gap-2 bg-void-900">
+                            <div onclick="openVideoPlayer('${anime.id}', 1)" class="cursor-pointer min-w-0 flex-1">
+                                <h3 class="font-heading font-bold text-xs sm:text-sm text-white group-hover:text-fuchsia-300 transition-colors line-clamp-1">
+                                    ${anime.titleTh}
+                                </h3>
+                                <p class="text-[11px] text-purple-300/65 line-clamp-1 mt-0.5">${anime.titleEn || ''}</p>
+                            </div>
+
+                            <button onclick="toggleBookmark('${anime.id}')" aria-label="บันทึกรายการโปรด" class="p-1.5 rounded-lg bg-void-800 hover:bg-void-700 border border-purple-500/20 shrink-0 transition-colors">
+                                <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBookmarked ? 'text-fuchsia-400 fill-fuchsia-400' : 'text-purple-300'}"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        // --- 9. WEEKLY SCHEDULE TABS ---
+        function selectScheduleDay(dayKey) {
+            document.querySelectorAll('.day-tab').forEach(btn => {
+                if (btn.dataset.day === dayKey) {
+                    btn.className = 'day-tab active py-3 px-2 rounded-2xl text-center font-heading font-bold text-xs sm:text-sm bg-gradient-to-r from-neon-purple to-neon-fuchsia text-white shadow-neon transition-all';
+                } else {
+                    btn.className = 'day-tab py-3 px-2 rounded-2xl text-center font-heading font-semibold text-xs sm:text-sm bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/20 transition-all';
+                }
+            });
+
+            const container = document.getElementById('schedule-list-container');
+            const slots = WEEKLY_SCHEDULE[dayKey] || [];
+
+            container.innerHTML = slots.map(slot => {
+                const anime = ANIME_LIST.find(a => a.id === slot.animeId) || DEFAULT_ANIME_SEED.find(a => a.id === slot.animeId);
+                if (!anime) return '';
+                return `
+                    <div onclick="openVideoPlayer('${anime.id}', ${anime.latestEp || 1})" class="group cursor-pointer p-4 rounded-2xl bg-void-900 border border-purple-500/25 hover:border-neon-fuchsia flex items-center justify-between gap-4 transition-all hover:shadow-neon">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${anime.gradient || 'from-purple-900 to-fuchsia-900'} flex items-center justify-center text-2xl shrink-0 border border-purple-400/25">
+                                ${anime.emoji || '🎬'}
+                            </div>
+                            <div class="min-w-0">
+                                <span class="inline-block text-[11px] font-mono font-bold text-fuchsia-400 mb-0.5">⏰ ${slot.time}</span>
+                                <h4 class="font-heading font-bold text-sm text-white group-hover:text-fuchsia-300 truncate">${anime.titleTh}</h4>
+                                <p class="text-xs text-purple-300/75">${slot.ep}</p>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-void-800 group-hover:bg-neon-purple text-white flex items-center justify-center shrink-0 transition-colors">
+                            <i data-lucide="play" class="w-4 h-4 fill-white ml-0.5"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        // --- 10. BOOKMARK SYSTEM ---
+        function toggleBookmark(animeId) {
+            const anime = ANIME_LIST.find(a => a.id === animeId) || DEFAULT_ANIME_SEED.find(a => a.id === animeId);
+            if (!anime) return;
+
+            const idx = bookmarks.indexOf(animeId);
+            if (idx === -1) {
+                bookmarks.push(animeId);
+                showToast(`บันทึก "${anime.titleTh}" ลงรายการโปรดแล้ว`);
+            } else {
+                bookmarks.splice(idx, 1);
+                showToast(`นำ "${anime.titleTh}" ออกจากรายการโปรดแล้ว`, 'warning');
+            }
+
+            safeStorageSet('aweedwatcher_bookmarks', bookmarks);
+            updateBookmarkBadge();
+            renderHeroSlide();
+            renderAnimeGrid();
+            renderBookmarkDrawerList();
+        }
+
+        function updateBookmarkBadge() {
+            document.getElementById('bookmark-count-badge').textContent = bookmarks.length;
+        }
+
+        function openBookmarkDrawer() {
+            renderBookmarkDrawerList();
+            const drawer = document.getElementById('bookmark-drawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+        }
+
+        function closeBookmarkDrawer() {
+            const drawer = document.getElementById('bookmark-drawer');
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+        }
+
+        function renderBookmarkDrawerList() {
+            const container = document.getElementById('bookmark-drawer-list');
+            if (bookmarks.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <p class="text-4xl mb-3">💜</p>
+                        <p class="font-heading font-bold text-white">ยังไม่มีอนิเมะในรายการโปรด</p>
+                        <p class="text-xs text-purple-300/70 mt-1">กดไอคอนรูปบุ๊กมาร์กบนการ์ดเพื่อเก็บเรื่องที่ชอบไว้ดูภายหลัง</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookmarks.map(id => {
+                const anime = ANIME_LIST.find(a => a.id === id) || DEFAULT_ANIME_SEED.find(a => a.id === id);
+                if (!anime) return '';
+                return `
+                    <div class="p-3.5 rounded-2xl bg-void-800/80 border border-purple-500/25 flex items-center justify-between gap-3">
+                        <div onclick="closeBookmarkDrawer(); openVideoPlayer('${anime.id}', 1)" class="flex items-center gap-3 cursor-pointer min-w-0 flex-1">
+                            <span class="text-2xl w-11 h-11 rounded-xl bg-void-950 flex items-center justify-center shrink-0">${anime.emoji || '🎬'}</span>
+                            <div class="min-w-0">
+                                <h4 class="font-heading font-bold text-sm text-white truncate hover:text-fuchsia-300">${anime.titleTh}</h4>
+                                <p class="text-xs text-purple-300/75">⭐ ${anime.rating || 9.0} • ${anime.latestEp || anime.totalEp || 12} ตอน</p>
+                            </div>
+                        </div>
+                        <button onclick="toggleBookmark('${anime.id}')" class="p-2 rounded-lg text-rose-400 hover:bg-rose-950/60" title="ลบออก">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        // --- 11. INTERACTIVE VIDEO PLAYER MODAL (SUPPORTS MP4, EMBED, & MOCK) ---
+        function parseYouTubeEmbed(url) {
+            if (!url) return null;
+            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (ytMatch && ytMatch[1]) {
+                return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1`;
+            }
+            if (url.includes('embed') || url.includes('player')) {
+                return url;
+            }
+            return null;
+        }
+
+        function configureMediaSource(videoUrl) {
+            const mp4El = document.getElementById('real-mp4-player');
+            const embedEl = document.getElementById('real-embed-player');
+
+            mp4El.pause();
+            mp4El.src = '';
+            mp4El.classList.add('hidden');
+            embedEl.src = '';
+            embedEl.classList.add('hidden');
+
+            if (!videoUrl) return;
+
+            const embedUrl = parseYouTubeEmbed(videoUrl);
+            if (embedUrl) {
+                embedEl.src = embedUrl;
+                embedEl.classList.remove('hidden');
+            } else {
+                mp4El.src = videoUrl;
+                mp4El.classList.remove('hidden');
+                mp4El.play().catch(() => {});
+            }
+        }
+
+        function openVideoPlayer(animeId, episodeNum = 1) {
+            const anime = ANIME_LIST.find(a => a.id === animeId) || DEFAULT_ANIME_SEED.find(a => a.id === animeId);
+            if (!anime) return;
+
+            activeAnime = anime;
+            activeEpisode = episodeNum;
+
+            document.getElementById('player-center-emoji').textContent = anime.emoji || '⚔️';
+            document.getElementById('player-synopsis-text').textContent = anime.synopsis || 'รับชมอนิเมะออนไลน์ฟรีความคมชัดระดับ Full HD 1080p';
+            document.getElementById('player-meta-genre').textContent = `หมวดหมู่: ${anime.genre}`;
+            document.getElementById('player-meta-rating').textContent = `เรตติ้ง: ⭐ ${anime.rating || 9.0}/10`;
+            document.getElementById('player-like-count').textContent = likedSet.has(anime.id) ? '1,201' : '1,200';
+
+            configureMediaSource(anime.videoUrl || '');
+            renderEpisodeButtons();
+            selectEpisodeInPlayer(episodeNum);
+            renderPlayerComments();
+
+            const modal = document.getElementById('video-player-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            refreshIcons();
+        }
+
+        function closeVideoPlayer() {
+            const mp4El = document.getElementById('real-mp4-player');
+            const embedEl = document.getElementById('real-embed-player');
+            if (mp4El) { mp4El.pause(); mp4El.src = ''; }
+            if (embedEl) { embedEl.src = ''; }
+
+            const modal = document.getElementById('video-player-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            if (progressInterval) clearInterval(progressInterval);
+        }
+
+        function renderEpisodeButtons() {
+            const grid = document.getElementById('player-episodes-grid');
+            const totalButtons = Math.min(24, Math.max(12, Number(activeAnime?.totalEp) || 12));
+            let html = '';
+            for (let ep = 1; ep <= totalButtons; ep++) {
+                const isActive = ep === activeEpisode;
+                html += `
+                    <button onclick="selectEpisodeInPlayer(${ep})" class="py-2.5 px-2 rounded-xl font-heading font-bold text-xs transition-all ${
+                        isActive
+                        ? 'bg-gradient-to-r from-neon-purple to-neon-fuchsia text-white shadow-neon'
+                        : 'bg-void-800 hover:bg-void-700 text-purple-200 border border-purple-500/20'
+                    }">
+                        ตอนที่ ${ep}
+                    </button>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function selectEpisodeInPlayer(epNum) {
+            activeEpisode = epNum;
+            if (!activeAnime) return;
+
+            document.getElementById('player-modal-title').textContent = `${activeAnime.titleTh} - ตอนที่ ${epNum}`;
+            document.getElementById('player-status-overlay').textContent = `กำลังเล่น: ${activeAnime.titleTh} • ตอนที่ ${epNum}`;
+            document.getElementById('player-subtitle-preview').textContent = SUBTITLE_LINES[(epNum - 1) % SUBTITLE_LINES.length];
+
+            progressPercent = 5;
+            updateProgressUI();
+            startMockPlayback();
+            renderEpisodeButtons();
+        }
+
+        function nextEpisodeInPlayer() {
+            const maxEp = Number(activeAnime?.totalEp) || 12;
+            const nextEp = activeEpisode < maxEp ? activeEpisode + 1 : 1;
+            selectEpisodeInPlayer(nextEp);
+            showToast(`เปลี่ยนเป็นตอนที่ ${nextEp} แล้ว`);
+        }
+
+        function startMockPlayback() {
+            isPlaying = true;
+            document.getElementById('mock-video-screen').classList.remove('paused-anim');
+            document.getElementById('player-play-btn').innerHTML = '<i data-lucide="pause" class="w-4 h-4 fill-white"></i>';
+            refreshIcons();
+
+            if (progressInterval) clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                if (isPlaying) {
+                    progressPercent = progressPercent >= 100 ? 0 : progressPercent + 0.4;
+                    updateProgressUI();
+                }
+            }, 400);
+        }
+
+        function togglePlayPause() {
+            isPlaying = !isPlaying;
+            const screen = document.getElementById('mock-video-screen');
+            const btn = document.getElementById('player-play-btn');
+
+            if (isPlaying) {
+                screen.classList.remove('paused-anim');
+                btn.innerHTML = '<i data-lucide="pause" class="w-4 h-4 fill-white"></i>';
+            } else {
+                screen.classList.add('paused-anim');
+                btn.innerHTML = '<i data-lucide="play" class="w-4 h-4 fill-white ml-0.5"></i>';
+            }
+            refreshIcons();
+        }
+
+        function seekVideoProgress(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            progressPercent = Math.max(0, Math.min(100, (clickX / rect.width) * 100));
+            updateProgressUI();
+        }
+
+        function updateProgressUI() {
+            document.getElementById('player-progress-fill').style.width = `${progressPercent}%`;
+            const totalSeconds = 24 * 60;
+            const currentSec = Math.floor((progressPercent / 100) * totalSeconds);
+            const mins = String(Math.floor(currentSec / 60)).padStart(2, '0');
+            const secs = String(currentSec % 60).padStart(2, '0');
+            document.getElementById('player-time-display').textContent = `${mins}:${secs} / 24:00`;
+        }
+
+        function toggleMuteAudio() {
+            isMuted = !isMuted;
+            const btn = document.getElementById('player-mute-btn');
+            btn.innerHTML = isMuted
+                ? '<i data-lucide="volume-x" class="w-5 h-5 text-rose-400"></i>'
+                : '<i data-lucide="volume-2" class="w-5 h-5"></i>';
+            refreshIcons();
+        }
+
+        function changeVolume(val) {
+            isMuted = Number(val) === 0;
+            const btn = document.getElementById('player-mute-btn');
+            btn.innerHTML = isMuted
+                ? '<i data-lucide="volume-x" class="w-5 h-5 text-rose-400"></i>'
+                : '<i data-lucide="volume-2" class="w-5 h-5"></i>';
+            refreshIcons();
+        }
+
+        function toggleSimulatedFullscreen() {
+            const screen = document.getElementById('mock-video-screen');
+            screen.classList.toggle('ring-4');
+            screen.classList.toggle('ring-fuchsia-500');
+            showToast('สลับโหมดแสดงผลหน้าจอวิดีโอแล้ว');
+        }
+
+        function selectVideoServer(serverName, btnEl) {
+            document.querySelectorAll('.server-btn').forEach(b => {
+                b.className = 'server-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/25 transition-all';
+            });
+            btnEl.className = 'server-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-neon-purple text-white shadow-neon transition-all';
+            document.getElementById('player-badge-server').textContent = serverName;
+            showToast(`เชื่อมต่อ ${serverName} สำเร็จ`);
+        }
+
+        function selectAudioTrack(trackName, btnEl) {
+            document.querySelectorAll('.audio-btn').forEach(b => {
+                b.className = 'audio-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-void-800 text-purple-200 hover:bg-void-700 border border-purple-500/25 transition-all';
+            });
+            btnEl.className = 'audio-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-neon-fuchsia text-white transition-all';
+            document.getElementById('player-badge-audio').textContent = trackName;
+            showToast(`เปลี่ยนระบบเสียงเป็น ${trackName}`);
+        }
+
+        function toggleLikeCurrentAnime() {
+            if (!activeAnime) return;
+            if (likedSet.has(activeAnime.id)) {
+                likedSet.delete(activeAnime.id);
+                document.getElementById('player-like-count').textContent = '1,200';
+            } else {
+                likedSet.add(activeAnime.id);
+                document.getElementById('player-like-count').textContent = '1,201';
+                showToast('กดถูกใจอนิเมะเรื่องนี้แล้ว 💜');
+            }
+        }
+
+        function toggleBookmarkCurrentPlayer() {
+            if (!activeAnime) return;
+            toggleBookmark(activeAnime.id);
+        }
+
+        function shareCurrentAnime() {
+            if (!activeAnime) return;
+            const shareText = `ดูอนิเมะ ${activeAnime.titleTh} ตอนที่ ${activeEpisode} ฟรีที่ AWeedWatcher!`;
+            const tempInput = document.createElement('input');
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('คัดลอกลิงก์สำหรับแชร์เรียบร้อยแล้ว!');
+        }
+
+        // --- 12. REAL-TIME COMMENTS (FIRESTORE + LOCAL FALLBACK) ---
+        function renderPlayerComments() {
+            if (!activeAnime) return;
+            const cloudForAnime = firestoreComments.filter(c => c.animeId === activeAnime.id);
+            const fallbackList = localCommentsByAnime[activeAnime.id] || [
+                { user: 'AniFan_TH', text: 'ภาพชัดระดับ 1080p ลื่นมากครับ ธีมเว็บสีม่วงสบายตามาก!', time: '1 ชั่วโมงที่แล้ว' }
+            ];
+            const displayList = cloudForAnime.length > 0 ? cloudForAnime : fallbackList;
+
+            document.getElementById('comment-total-count').textContent = displayList.length;
+
+            const container = document.getElementById('player-comments-list');
+            container.innerHTML = displayList.map(c => `
+                <div class="p-3.5 rounded-xl bg-void-800/80 border border-purple-500/20">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-heading font-bold text-xs text-fuchsia-300">@${c.user}</span>
+                        <span class="text-[11px] text-purple-300/60">${c.time || 'ล่าสุด'}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-purple-100">${c.text}</p>
+                </div>
+            `).join('');
+        }
+
+        async function submitNewComment(e) {
+            e.preventDefault();
+            if (!activeAnime) return;
+
+            const userInput = document.getElementById('comment-username-input');
+            const textInput = document.getElementById('comment-text-input');
+            const username = userInput.value.trim() || 'ผู้ชมนิรนาม';
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            const formattedText = `[ตอนที่ ${activeEpisode}] ${text}`;
+            textInput.value = '';
+
+            // Save to local fallback immediately
+            if (!localCommentsByAnime[activeAnime.id]) {
+                localCommentsByAnime[activeAnime.id] = [];
+            }
+            localCommentsByAnime[activeAnime.id].unshift({
+                user: username,
+                text: formattedText,
+                time: 'เมื่อสักครู่'
+            });
+            safeStorageSet('aweedwatcher_comments', localCommentsByAnime);
+            renderPlayerComments();
+
+            // Push to Cloud Firestore
+            if (db) {
+                try {
+                    await addDoc(collection(db, "comments"), {
+                        animeId: activeAnime.id,
+                        user: username,
+                        text: formattedText,
+                        time: 'เมื่อสักครู่',
+                        createdAt: serverTimestamp()
+                    });
+                    showToast('โพสต์คอมเมนต์ลง Cloud Firestore สำเร็จ!');
+                } catch (err) {
+                    console.warn("Firestore comment write fallback:", err);
+                    showToast('บันทึกคอมเมนต์ในเครื่องเรียบร้อยแล้ว');
+                }
+            }
+        }
+
+        // --- 13. ADMIN BACK-OFFICE LOGIC (FIRESTORE CRUD) ---
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            updateAdminViewState();
+            renderAdminAnimeList();
+            refreshIcons();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateAdminViewState() {
+            const loginBox = document.getElementById('admin-login-box');
+            const workspace = document.getElementById('admin-workspace');
+            const logoutBtn = document.getElementById('admin-logout-btn');
+
+            if (isAdminLoggedIn) {
+                loginBox.classList.add('hidden');
+                workspace.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+            } else {
+                loginBox.classList.remove('hidden');
+                workspace.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pwd = document.getElementById('admin-password-input').value.trim();
+            if (pwd === 'admin1234') {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-password-input').value = '';
+                updateAdminViewState();
+                renderAdminAnimeList();
+                showToast('เข้าสู่ระบบแอดมินสำเร็จ!');
+            } else {
+                showToast('รหัสผ่านไม่ถูกต้อง (ใช้ admin1234)', 'warning');
+            }
+        }
+
+        function quickDemoAdminLogin() {
+            isAdminLoggedIn = true;
+            updateAdminViewState();
+            renderAdminAnimeList();
+            showToast('เข้าสู่ระบบแอดมินด้วยโหมดล็อกอินด่วนแล้ว');
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            updateAdminViewState();
+            showToast('ออกจากระบบแอดมินแล้ว', 'warning');
+        }
+
+        async function handleAddAnimeSubmit(e) {
+            e.preventDefault();
+            if (!db) {
+                showToast('ไม่พบการเชื่อมต่อ Firebase Firestore', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('admin-save-anime-btn');
+            btn.disabled = true;
+            btn.textContent = 'กำลังบันทึกขึ้น Cloud Firestore...';
+
+            const titleTh = document.getElementById('admin-title-th').value.trim();
+            const titleEn = document.getElementById('admin-title-en').value.trim() || 'AWeedWatcher Anime';
+            const genre = document.getElementById('admin-genre').value;
+            const totalEp = Number(document.getElementById('admin-episodes').value) || 12;
+            const audioType = document.getElementById('admin-audio-type').value;
+            const rating = Number(document.getElementById('admin-rating').value) || 9.5;
+            const posterUrl = document.getElementById('admin-poster-url').value.trim();
+            const videoUrl = document.getElementById('admin-video-url').value.trim();
+            const synopsis = document.getElementById('admin-synopsis').value.trim() || 'รับชมอนิเมะเรื่องใหม่ล่าสุดคุณภาพระดับ Full HD 1080p ที่ AWeedWatcher';
+
+            const emojiMap = {
+                Action: '⚔️',
+                Isekai: '🌀',
+                Fantasy: '✨',
+                Romance: '🌸',
+                Thriller: '🔮'
+            };
+
+            const newAnimeDoc = {
+                titleTh,
+                titleEn,
+                genre,
+                rating,
+                views: Math.floor(Math.random() * 50000) + 10000,
+                latestEp: totalEp,
+                totalEp,
+                hasSub: true,
+                hasDub: audioType === 'both',
+                isMovie: audioType === 'movie',
+                isHot: rating >= 9.4,
+                featured: true,
+                emoji: emojiMap[genre] || '🎬',
+                posterUrl,
+                videoUrl,
+                gradient: 'from-purple-900 via-indigo-950 to-fuchsia-900',
+                synopsis,
+                createdAt: serverTimestamp()
+            };
+
+            try {
+                await addDoc(collection(db, "animes"), newAnimeDoc);
+                e.target.reset();
+                showToast(`เพิ่ม "${titleTh}" ลง Cloud Firestore (anima-6e795) สำเร็จ!`);
+            } catch (err) {
+                console.error("Add anime Firestore error:", err);
+                showToast('เกิดข้อผิดพลาดในการบันทึก: ตรวจสอบว่าเปิด Test Mode ใน Firestore Rules แล้ว', 'warning');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '+ บันทึกอนิเมะลง Cloud Firestore';
+            }
+        }
+
+        async function deleteAnimeFromFirestore(docId, titleTh) {
+            if (!db) return;
+            try {
+                await deleteDoc(doc(db, "animes", docId));
+                showToast(`ลบ "${titleTh}" ออกจากฐานข้อมูลแล้ว`, 'warning');
+            } catch (err) {
+                console.error("Delete anime error:", err);
+                showToast('ไม่สามารถลบข้อมูลได้ กรุณาตรวจสอบ Firestore Rules', 'warning');
+            }
+        }
+
+        async function seedSampleAnimesToFirestore() {
+            if (!db) return;
+            const btn = document.getElementById('seed-firestore-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>กำลังนำเข้าข้อมูล...</span>';
+
+            try {
+                const existingSnap = await getDocs(collection(db, "animes"));
+                if (!existingSnap.empty) {
+                    showToast(`ในฐานข้อมูลมีข้อมูลอยู่แล้ว ${existingSnap.size} เรื่อง`, 'warning');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i data-lucide="upload-cloud" class="w-4 h-4"></i><span>นำเข้าข้อมูลตัวอย่าง 12 เรื่องขึ้น Firestore</span>';
+                    refreshIcons();
+                    return;
+                }
+
+                for (const item of DEFAULT_ANIME_SEED) {
+                    const { id, ...cleanData } = item;
+                    await addDoc(collection(db, "animes"), {
+                        ...cleanData,
+                        createdAt: serverTimestamp()
+                    });
+                }
+                showToast('นำเข้าอนิเมะตัวอย่างทั้ง 12 เรื่องขึ้น Cloud Firestore (anima-6e795) สำเร็จ!');
+            } catch (err) {
+                console.error("Seed error:", err);
+                showToast('นำเข้าไม่สำเร็จ: กรุณาเปิด Test Mode ในหน้า Firestore Database ก่อนครับ', 'warning');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="upload-cloud" class="w-4 h-4"></i><span>นำเข้าข้อมูลตัวอย่าง 12 เรื่องขึ้น Firestore</span>';
+                refreshIcons();
+            }
+        }
+
+        function renderAdminAnimeList() {
+            const container = document.getElementById('admin-anime-list');
+            const countEl = document.getElementById('admin-anime-count');
+            if (!container || !countEl) return;
+
+            countEl.textContent = ANIME_LIST.length;
+
+            if (ANIME_LIST.length === 0) {
+                container.innerHTML = `<p class="text-xs text-purple-300/70 text-center py-8">ยังไม่มีรายการอนิเมะ</p>`;
+                return;
+            }
+
+            container.innerHTML = ANIME_LIST.map(anime => {
+                const isCloudItem = Boolean(anime.firestoreId);
+                return `
+                    <div class="p-3.5 rounded-xl bg-void-800/80 border border-purple-500/25 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl w-10 h-10 rounded-lg bg-void-950 flex items-center justify-center shrink-0">${anime.emoji || '🎬'}</span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-heading font-bold text-xs sm:text-sm text-white truncate">${anime.titleTh}</h4>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isCloudItem ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+                                        ${isCloudItem ? 'Cloud' : 'ตัวอย่าง'}
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-purple-300/75">${anime.genre} • ${anime.totalEp || 12} ตอน • ⭐ ${anime.rating || 9.0}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="closeAdminModal(); openVideoPlayer('${anime.id}', 1)" class="p-2 rounded-lg bg-void-700 hover:bg-neon-purple text-white transition-colors" title="เปิดดู">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                            </button>
+                            ${isCloudItem ? `
+                                <button onclick="deleteAnimeFromFirestore('${anime.firestoreId}', '${anime.titleTh.replace(/'/g, "\\'")}')" class="p-2 rounded-lg bg-rose-950/70 hover:bg-rose-600 text-rose-300 hover:text-white transition-colors" title="ลบออกจาก Firestore">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        // --- 14. EXPOSE FUNCTIONS TO WINDOW FOR INLINE HTML HANDLERS ---
+        Object.assign(window, {
+            resetAllFilters,
+            setQuickNavFilter,
+            setGenreFilter,
+            renderAnimeGrid,
+            openBookmarkDrawer,
+            closeBookmarkDrawer,
+            toggleBookmark,
+            toggleMobileNav,
+            changeHeroSlide,
+            goToHeroSlide,
+            selectScheduleDay,
+            openVideoPlayer,
+            closeVideoPlayer,
+            selectEpisodeInPlayer,
+            nextEpisodeInPlayer,
+            togglePlayPause,
+            seekVideoProgress,
+            toggleMuteAudio,
+            changeVolume,
+            toggleSimulatedFullscreen,
+            selectVideoServer,
+            selectAudioTrack,
+            toggleLikeCurrentAnime,
+            toggleBookmarkCurrentPlayer,
+            shareCurrentAnime,
+            submitNewComment,
+            openAdminModal,
+            closeAdminModal,
+            handleAdminLogin,
+            quickDemoAdminLogin,
+            logoutAdmin,
+            handleAddAnimeSubmit,
+            deleteAnimeFromFirestore,
+            seedSampleAnimesToFirestore,
+            showToast
+        });
+    </script>
+</body>
+</html>
